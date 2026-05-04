@@ -1,0 +1,154 @@
+/* base.css — reset, токени, типографія, layout-grid */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --c-bg: #f7f8fa;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef1f5;
+  --c-border: #d8dde5;
+  --c-border-strong: #b3bbc7;
+  --c-text: #1a2233;
+  --c-text-muted: #5a6577;
+  --c-text-inverse: #ffffff;
+
+  --c-primary: #2956c6;
+  --c-primary-hover: #1f47a8;
+  --c-primary-soft: #e2ebff;
+  --c-success: #1f8a4c;
+  --c-success-soft: #d5f1de;
+  --c-danger: #c4382e;
+  --c-danger-soft: #fadddb;
+  --c-warning: #b97700;
+  --c-warning-soft: #fdecc8;
+  --c-marked: #e9b400;
+  --c-marked-soft: #fff5d1;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 30, 50, 0.06);
+  --shadow-md: 0 4px 12px rgba(20, 30, 50, 0.08);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, "Liberation Mono", monospace;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--sp-3);
+  line-height: 1.25;
+  color: var(--c-text);
+}
+
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+h4 { font-size: 16px; font-weight: 600; }
+
+p { margin: 0 0 var(--sp-3); }
+
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+ul, ol { margin: 0 0 var(--sp-3); padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-1); }
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4);
+}
+
+header.app-header {
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+header.app-header .header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+header.app-header .brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--c-text);
+  letter-spacing: -0.01em;
+}
+
+header.app-header nav a {
+  margin-left: var(--sp-4);
+  color: var(--c-text-muted);
+  font-weight: 500;
+}
+header.app-header nav a:hover { color: var(--c-primary); }
+
+footer.app-footer {
+  margin-top: var(--sp-7);
+  padding: var(--sp-5);
+  text-align: center;
+  color: var(--c-text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+}
+
+footer.app-footer a { color: var(--c-text-muted); text-decoration: underline; }
+
+/* common containers */
+.row { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+.row.center { justify-content: center; }
+.row.between { justify-content: space-between; align-items: center; }
+.col { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.muted { color: var(--c-text-muted); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; }
+.strong { font-weight: 600; }
+.center { text-align: center; }
+.right { text-align: right; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 768px) {
+  main { padding: var(--sp-4); }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; }
+}
